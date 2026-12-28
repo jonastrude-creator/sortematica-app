@@ -1,0 +1,28 @@
+name: Atualizar dados
+
+on:
+  schedule:
+    - cron: "30 2 * * *"
+    - cron: "30 11 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Baixar e converter os resultados
+        run: python scripts/atualizar_dados.py
+      - name: Salvar no repositório
+        if: always()
+        run: |
+          git config user.name "sortematica-bot"
+          git config user.email "sortematica-bot@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then echo "Nada para salvar."; else git commit -m "dados: atualização automática" && git push; fi
