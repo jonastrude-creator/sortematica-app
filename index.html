@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1a9a5e">
+<meta name="robots" content="noindex">
+<title>Sortematica</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sortematica">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div class="off">Sem conexão — o app funciona, só não consegue atualizar os resultados</div>
+<header>
+  <h1>🍀 Sortematica</h1>
+  <button id="chip" class="chip" title="Estado dos dados">Dados…</button>
+  <button id="btnInstalar" hidden>Instalar</button>
+</header>
+
+<main>
+  <!-- ═══ GERADOR ═══ -->
+  <section class="tab on" id="t-gerador">
+    <div class="card">
+      <h2>Escolha o jogo</h2>
+      <div class="jogos" id="gJogos"></div>
+      <label for="gEstr">Estratégia</label>
+      <select id="gEstr">
+        <option value="balanceada">Balanceada</option>
+        <option value="quente">Quente (mais sorteados)</option>
+        <option value="fria">Fria (menos sorteados)</option>
+        <option value="atrasada">Atrasada</option>
+        <option value="tendencia">Tendência</option>
+        <option value="fibonacci">Fibonacci</option>
+        <option value="aleatoria">Aleatória</option>
+      </select>
+      <div class="meta" id="gBase"></div>
+      <div class="row">
+        <div><label for="gQtdNums">Números por jogo</label><input type="number" id="gQtdNums" inputmode="numeric"></div>
+        <div><label for="gQtdJogos">Quantidade de jogos</label><input type="number" id="gQtdJogos" value="5" min="1" max="200" inputmode="numeric"></div>
+      </div>
+      <button class="btn" id="gGerar">Gerar palpites</button>
+      <div id="gMsg"></div>
+    </div>
+    <div class="card" id="gResCard" hidden>
+      <h2>Seus palpites</h2>
+      <div id="gRes"></div>
+      <div class="row">
+        <button class="btn sec" id="gCopiar">Copiar todos</button>
+        <button class="btn sec" id="gTxt">Baixar .txt</button>
+      </div>
+    </div>
+    <div class="card" id="gHistCard" hidden>
+      <h2>Últimos gerados neste aparelho</h2>
+      <div id="gHist"></div>
+      <button class="btn sec" id="gLimpar">Limpar histórico</button>
+    </div>
+    <p class="meta center">Palpites são entretenimento: nenhuma estratégia altera a probabilidade real do sorteio.</p>
+  </section>
+
+  <!-- ═══ FECHAMENTO ═══ -->
+  <section class="tab" id="t-fech">
+    <div class="card">
+      <h2>Fechamento</h2>
+      <label for="fJogo">Jogo</label><select id="fJogo"></select>
+      <div id="fVol"></div>
+      <div class="meta" id="fInfo"></div>
+      <div class="meta" id="fSel"></div>
+      <button class="btn sec" id="fSugerir">Sugerir números</button>
+      <button class="btn" id="fGerar">Gerar fechamento</button>
+      <div id="fMsg"></div>
+    </div>
+    <div class="card" id="fResCard" hidden>
+      <h2 id="fResTit"></h2>
+      <div id="fRes"></div>
+      <div class="row">
+        <button class="btn sec" id="fCopiar">Copiar todos</button>
+        <button class="btn sec" id="fTxt">Baixar .txt</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ RESULTADOS E DADOS ═══ -->
+  <section class="tab" id="t-res">
+    <div class="card">
+      <h2>Atualização dos resultados</h2>
+      <div class="meta" id="rStatus"></div>
+      <button class="btn" id="rAtualizar">Atualizar agora</button>
+      <button class="btn sec" id="rImportar">Importar arquivo (xlsx, csv, txt, json)</button>
+      <input type="file" id="rArquivo" accept=".xlsx,.xls,.csv,.txt,.json,.htm,.html" hidden>
+      <div id="rLog"></div>
+    </div>
+    <div class="card" id="rImpCard" hidden>
+      <h2>Importar arquivo</h2>
+      <div class="meta" id="rImpNome"></div>
+      <label for="rImpJogo">Jogo deste arquivo</label><select id="rImpJogo"></select>
+      <div id="rImpResumo" class="meta" style="margin-top:10px"></div>
+      <div class="row">
+        <button class="btn" id="rImpOk">Importar</button>
+        <button class="btn sec" id="rImpCancel">Cancelar</button>
+      </div>
+    </div>
+    <div class="card">
+      <details style="margin-top:0">
+        <summary>Onde baixar os arquivos de histórico (para importar)</summary>
+        <div class="meta">Cada página tem o botão de download do CSV com todos os concursos do jogo. Depois toque em “Importar arquivo”.</div>
+        <div id="rBaixar"></div>
+      </details>
+    </div>
+    <div id="rLista"></div>
+  </section>
+
+  <!-- ═══ CALCULADORA ═══ -->
+  <section class="tab" id="t-calc">
+    <div class="card">
+      <h2>Probabilidade real</h2>
+      <label for="cJogo">Jogo</label><select id="cJogo"></select>
+      <label for="cQtd">Quantidade de números apostados</label>
+      <input type="number" id="cQtd" inputmode="numeric">
+      <button class="btn" id="cCalc">Calcular</button>
+      <div id="cMsg"></div>
+    </div>
+    <div class="card" id="cResCard" hidden><div id="cRes"></div></div>
+  </section>
+</main>
+
+<nav>
+  <button class="on" data-tab="gerador"><span>🎯</span>Gerador</button>
+  <button data-tab="fech"><span>🔒</span>Fechamento</button>
+  <button data-tab="res"><span>📋</span>Resultados</button>
+  <button data-tab="calc"><span>🔢</span>Calculadora</button>
+</nav>
+
+<script src="js/engine.js"></script>
+<script src="js/seed.js"></script>
+<script src="js/dados.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>
