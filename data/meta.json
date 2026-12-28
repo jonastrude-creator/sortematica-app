@@ -1,0 +1,46 @@
+{
+ "atualizadoEm": "2026-12-28T13:18:20Z",
+ "fonte": "ValorFinal (CC BY 4.0) — dados originais da Caixa Econômica Federal – Loterias",
+ "jogos": {
+  "mega-sena": {
+   "ultimo": 3099,
+   "total": 3099,
+   "dataUltimo": "2026-12-15"
+  },
+  "lotofacil": {
+   "ultimo": 3864,
+   "total": 3864,
+   "dataUltimo": "2026-12-27"
+  },
+  "quina": {
+   "ultimo": 7196,
+   "total": 7196,
+   "dataUltimo": "2026-12-27"
+  },
+  "dupla-sena": {
+   "ultimo": 3048,
+   "total": 3048,
+   "dataUltimo": "2026-12-23"
+  },
+  "lotomania": {
+   "ultimo": 3015,
+   "total": 3015,
+   "dataUltimo": "2026-12-23"
+  },
+  "dia-de-sorte": {
+   "ultimo": 1382,
+   "total": 1382,
+   "dataUltimo": "2026-12-27"
+  },
+  "super-sete": {
+   "ultimo": 938,
+   "total": 938,
+   "dataUltimo": "2026-12-23"
+  },
+  "mais-milionaria": {
+   "ultimo": 419,
+   "total": 419,
+   "dataUltimo": "2026-12-27"
+  }
+ }
+}
