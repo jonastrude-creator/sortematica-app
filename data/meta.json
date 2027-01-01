@@ -1,11 +1,11 @@
 {
- "atualizadoEm": "2027-01-01T10:05:23Z",
+ "atualizadoEm": "2027-01-01T18:58:09Z",
  "fonte": "ValorFinal (CC BY 4.0) — dados originais da Caixa Econômica Federal – Loterias",
  "jogos": {
   "mega-sena": {
-   "ultimo": 3099,
-   "total": 3099,
-   "dataUltimo": "2026-12-15"
+   "ultimo": 3100,
+   "total": 3100,
+   "dataUltimo": "2027-01-01"
   },
   "lotofacil": {
    "ultimo": 3867,
